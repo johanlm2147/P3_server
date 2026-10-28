@@ -1,0 +1,33 @@
+### Register
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@student.aau.dk",
+  "password": "kodeord67",
+  "phoneNumber": "12345678",
+  "fieldOfStudy": "Datalogi",
+  "semester": "3"
+}
+
+### Login (rigtigt password)
+POST http://localhost:8080/api/users/login
+Content-Type: application/json
+
+{
+  "email": "test@student.aau.dk",
+  "password": "kodeord67"
+}
+
+### Login (forkert password)
+POST http://localhost:8080/api/users/login
+Content-Type: application/json
+
+{
+  "email": "test@student.aau.dk",
+  "password": "forkert"
+}
+
+### Hent alle
+GET http://localhost:8080/api/users

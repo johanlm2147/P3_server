@@ -34,7 +34,7 @@ public class UserController {
             return ResponseEntity.status(409).body(Map.of("error", "Email is already in use"));
         }
 
-        user.setUserID(null);                                  // force a new row
+        user.setUserId(null);                                  // force a new row
         user.setPassword(encoder.encode(user.getPassword()));  // hash the password
         user.setSignupDate(LocalDate.now());
         user.setBanished(false);

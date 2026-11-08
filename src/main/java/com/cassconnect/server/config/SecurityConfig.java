@@ -31,6 +31,7 @@ public class SecurityConfig {
     SecurityFilterChain filterChain(HttpSecurity http,
                                     SecurityContextRepository securityContextRepository) throws Exception {
         http
+                //csrf slået fra så man kan sende request til server
                 .csrf(csrf -> csrf.disable())
                 .requestCache(cache -> cache.disable())
                 // Brug reglerne for hjemmesidens adgang (trin "CORS" herunder)

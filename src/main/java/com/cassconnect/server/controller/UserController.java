@@ -33,6 +33,7 @@ UserController {
         if (user.getPassword() == null || user.getPassword().length() < 8) {
             return ResponseEntity.badRequest().body(Map.of("error", "Password must be at least 8 characters"));
         }
+        //skal laves i frontend også
         if (repo.findByEmail(user.getEmail()).isPresent()) {
             return ResponseEntity.status(409).body(Map.of("error", "Email is already in use"));
         }

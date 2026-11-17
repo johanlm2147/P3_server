@@ -18,14 +18,14 @@ public class InformationController {
 
 
 
-    //POST	/api/information	Creates new information
+    // Creates new information
     @PostMapping
     public Information createInformation(@RequestBody Information information) {
         return repo.save(information);
     }
 
 
-    //GET	/api/information/{id}	Retrieves information by ID
+    // Gets information by ID
     @GetMapping("/{id}")
     public Information getInformationById(@PathVariable Long id) {
         return repo.findById(id)
@@ -33,7 +33,7 @@ public class InformationController {
     }
 
 
-    //PUT	/api/information/{id}	Updates existing information
+    // Updates existing information
     @PutMapping("/{id}")
     public Information updateInformation(@PathVariable Long id, @RequestBody Information updatedInformation) {
         Information information = repo.findById(id)

@@ -6,20 +6,23 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+
+
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/users")
 @CrossOrigin(origins = "http://localhost:5173")
-public class UserController {
+public class
+UserController {
 
     private final UserRepository repo;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    public UserController(UserRepository repo) { this.repo = repo; }
+    public UserController(UserRepository repo) {
+        this.repo = repo;
+    }
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
@@ -44,21 +47,4 @@ public class UserController {
         return ResponseEntity.ok(repo.save(user));
     }
 
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> body) {
-        Optional<User> found = repo.findByEmail(body.get("email"));
-
-        if (found.isPresent()
-                && encoder.matches(body.get("password"), found.get().getPassword())) {
-            return ResponseEntity.ok(found.get());
-        } else {
-            return ResponseEntity.status(401).body(Map.of("error", "Wrong email or password"));
-        }
-    }
-
-    @GetMapping
-    public List<User> getAll() { return repo.findAll(); }
-
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) { repo.deleteById(id); }
 }

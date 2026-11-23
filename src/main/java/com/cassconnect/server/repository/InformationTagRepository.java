@@ -1,7 +1,7 @@
 package com.cassconnect.server.repository;
 
-import com.cassconnect.server.entity.InformationTag;
-import com.cassconnect.server.entity.InformationTagId;
+import com.cassconnect.server.entity.InformationTag.InformationTag;
+import com.cassconnect.server.entity.InformationTag.InformationTagId;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

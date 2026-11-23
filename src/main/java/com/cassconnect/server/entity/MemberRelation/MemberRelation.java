@@ -1,5 +1,7 @@
-package com.cassconnect.server.entity;
+package com.cassconnect.server.entity.MemberRelation;
 
+import com.cassconnect.server.entity.User;
+import com.cassconnect.server.entity.Groups;
 import jakarta.persistence.*;
 
 // a user can only be a member of a group once - guaranteed by the composite primary key

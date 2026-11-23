@@ -1,7 +1,7 @@
 package com.cassconnect.server.repository;
 
-import com.cassconnect.server.entity.FacilityTag;
-import com.cassconnect.server.entity.FacilityTagId;
+import com.cassconnect.server.entity.FacilityTag.FacilityTag;
+import com.cassconnect.server.entity.FacilityTag.FacilityTagId;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

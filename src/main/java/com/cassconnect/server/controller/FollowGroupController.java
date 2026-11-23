@@ -1,6 +1,6 @@
 package com.cassconnect.server.controller;
 
-import com.cassconnect.server.entity.FollowGroup;
+import com.cassconnect.server.entity.FollowGroup.FollowGroup;
 import com.cassconnect.server.repository.FollowGroupRepository;
 import org.springframework.web.bind.annotation.*;
 

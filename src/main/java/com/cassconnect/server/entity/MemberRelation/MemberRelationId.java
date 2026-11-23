@@ -1,4 +1,4 @@
-package com.cassconnect.server.entity;
+package com.cassconnect.server.entity.MemberRelation;
 
 import java.io.Serializable;
 import java.util.Objects;

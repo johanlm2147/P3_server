@@ -23,10 +23,10 @@ public class InformationTagController {
         return repo.save(informationTag);
     }
 
-    //GET   /api/informationtag/{id}  Retrieves information tag by ID
-    @GetMapping("/{id}")
-    public InformationTag getInformationTagById(@PathVariable Long id) {
-        return repo.findById(id)
+    //GET   /api/informationtag/information/{informationId}/tag/{tagId}  Retrieves one information tag
+    @GetMapping("/information/{informationId}/tag/{tagId}")
+    public InformationTag getInformationTag(@PathVariable Long informationId, @PathVariable Long tagId) {
+        return repo.findByInformationInformationIdAndTagTagId(informationId, tagId)
                 .orElseThrow(() -> new RuntimeException("Information tag not found"));
     }
 
@@ -36,10 +36,12 @@ public class InformationTagController {
         return repo.findByInformationInformationId(informationId);
     }
 
-    //DELETE /api/informationtag/{id}  Removes a tag from an information entry
-    @DeleteMapping("/{id}")
-    public void deleteInformationTag(@PathVariable Long id) {
-        repo.deleteById(id);
+    //DELETE /api/informationtag/information/{informationId}/tag/{tagId}  Removes a tag from an information entry
+    @DeleteMapping("/information/{informationId}/tag/{tagId}")
+    public void deleteInformationTag(@PathVariable Long informationId, @PathVariable Long tagId) {
+        InformationTag informationTag = repo.findByInformationInformationIdAndTagTagId(informationId, tagId)
+                .orElseThrow(() -> new RuntimeException("Information tag not found"));
+        repo.delete(informationTag);
     }
 
 }

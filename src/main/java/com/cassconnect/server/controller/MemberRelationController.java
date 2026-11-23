@@ -23,10 +23,10 @@ public class MemberRelationController {
         return repo.save(memberRelation);
     }
 
-    // Gets  member relation by ID
-    @GetMapping("/{id}")
-    public MemberRelation getMemberRelationById(@PathVariable Long id) {
-        return repo.findById(id)
+    // Gets one member relation by user and group
+    @GetMapping("/user/{userId}/group/{groupId}")
+    public MemberRelation getMemberRelation(@PathVariable Long userId, @PathVariable Long groupId) {
+        return repo.findByUserUserIdAndGroupGroupId(userId, groupId)
                 .orElseThrow(() -> new RuntimeException("Member relation not found"));
     }
 
@@ -42,10 +42,12 @@ public class MemberRelationController {
         return repo.findByUserUserId(userId);
     }
 
-    //PUT   /api/memberrelation/{id}  Updates the role of a member
-    @PutMapping("/{id}")
-    public MemberRelation updateMemberRelation(@PathVariable Long id, @RequestBody MemberRelation updatedMemberRelation) {
-        MemberRelation memberRelation = repo.findById(id)
+    // PUT /api/memberrelation/user/{userId}/group/{groupId} - updates the role of a member
+    @PutMapping("/user/{userId}/group/{groupId}")
+    public MemberRelation updateMemberRelation(@PathVariable Long userId,
+                                               @PathVariable Long groupId,
+                                               @RequestBody MemberRelation updatedMemberRelation) {
+        MemberRelation memberRelation = repo.findByUserUserIdAndGroupGroupId(userId, groupId)
                 .orElseThrow(() -> new RuntimeException("Member relation not found"));
 
         memberRelation.setRole(updatedMemberRelation.getRole());
@@ -53,10 +55,12 @@ public class MemberRelationController {
         return repo.save(memberRelation);
     }
 
-    //DELETE /api/memberrelation/{id}  Removes a user from a group
-    @DeleteMapping("/{id}")
-    public void deleteMemberRelation(@PathVariable Long id) {
-        repo.deleteById(id);
+    // DELETE /api/memberrelation/user/{userId}/group/{groupId} - removes a user from a group
+    @DeleteMapping("/user/{userId}/group/{groupId}")
+    public void deleteMemberRelation(@PathVariable Long userId, @PathVariable Long groupId) {
+        MemberRelation memberRelation = repo.findByUserUserIdAndGroupGroupId(userId, groupId)
+                .orElseThrow(() -> new RuntimeException("Member relation not found"));
+        repo.delete(memberRelation);
     }
 
 }

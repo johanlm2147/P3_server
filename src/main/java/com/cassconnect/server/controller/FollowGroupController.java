@@ -23,10 +23,10 @@ public class FollowGroupController {
         return repo.save(followGroup);
     }
 
-    // Gets follow group by ID
-    @GetMapping("/{id}")
-    public FollowGroup getFollowGroupById(@PathVariable Long id) {
-        return repo.findById(id)
+    // Gets one follow relation by user and group
+    @GetMapping("/user/{userId}/group/{groupId}")
+    public FollowGroup getFollowGroup(@PathVariable Long userId, @PathVariable Long groupId) {
+        return repo.findByUserUserIdAndGroupGroupId(userId, groupId)
                 .orElseThrow(() -> new RuntimeException("Follow group not found"));
     }
 
@@ -42,10 +42,12 @@ public class FollowGroupController {
         return repo.findByUserUserId(userId);
     }
 
-    //A user unfollows a group
-    @DeleteMapping("/{id}")
-    public void deleteFollowGroup(@PathVariable Long id) {
-        repo.deleteById(id);
+    // A user unfollows a group
+    @DeleteMapping("/user/{userId}/group/{groupId}")
+    public void deleteFollowGroup(@PathVariable Long userId, @PathVariable Long groupId) {
+        FollowGroup followGroup = repo.findByUserUserIdAndGroupGroupId(userId, groupId)
+                .orElseThrow(() -> new RuntimeException("Follow group not found"));
+        repo.delete(followGroup);
     }
 
 }

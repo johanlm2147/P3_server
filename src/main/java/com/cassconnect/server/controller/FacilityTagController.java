@@ -23,10 +23,10 @@ public class FacilityTagController {
         return repo.save(facilityTag);
     }
 
-    //GET Gets facility tag by ID
-    @GetMapping("/{id}")
-    public FacilityTag getFacilityTagById(@PathVariable Long id) {
-        return repo.findById(id)
+    //GET Gets one facility tag by facility and tag
+    @GetMapping("/facility/{facilityId}/tag/{tagId}")
+    public FacilityTag getFacilityTag(@PathVariable Long facilityId, @PathVariable Long tagId) {
+        return repo.findByFacilityFacilityIdAndTagTagId(facilityId, tagId)
                 .orElseThrow(() -> new RuntimeException("Facility tag not found"));
     }
 
@@ -37,9 +37,11 @@ public class FacilityTagController {
     }
 
     //Removes a tag from a facility
-    @DeleteMapping("/{id}")
-    public void deleteFacilityTag(@PathVariable Long id) {
-        repo.deleteById(id);
+    @DeleteMapping("/facility/{facilityId}/tag/{tagId}")
+    public void deleteFacilityTag(@PathVariable Long facilityId, @PathVariable Long tagId) {
+        FacilityTag facilityTag = repo.findByFacilityFacilityIdAndTagTagId(facilityId, tagId)
+                .orElseThrow(() -> new RuntimeException("Facility tag not found"));
+        repo.delete(facilityTag);
     }
 
 }

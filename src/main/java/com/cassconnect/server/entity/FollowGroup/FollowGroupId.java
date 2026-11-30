@@ -1,4 +1,4 @@
-package com.cassconnect.server.entity;
+package com.cassconnect.server.entity.FollowGroup;
 
 import java.io.Serializable;
 import java.util.Objects;

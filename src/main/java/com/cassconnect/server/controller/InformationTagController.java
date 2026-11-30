@@ -1,6 +1,6 @@
 package com.cassconnect.server.controller;
 
-import com.cassconnect.server.entity.InformationTag;
+import com.cassconnect.server.entity.InformationTag.InformationTag;
 import com.cassconnect.server.repository.InformationTagRepository;
 import org.springframework.web.bind.annotation.*;
 

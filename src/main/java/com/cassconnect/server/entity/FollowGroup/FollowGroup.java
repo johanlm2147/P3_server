@@ -1,4 +1,7 @@
-package com.cassconnect.server.entity;
+package com.cassconnect.server.entity.FollowGroup;
+import com.cassconnect.server.entity.User;
+import com.cassconnect.server.entity.Groups;
+
 
 import jakarta.persistence.*;
 

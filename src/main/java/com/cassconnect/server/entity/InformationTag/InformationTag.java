@@ -1,4 +1,7 @@
-package com.cassconnect.server.entity;
+package com.cassconnect.server.entity.InformationTag;
+import com.cassconnect.server.entity.Information;
+import com.cassconnect.server.entity.TagList;
+
 
 import jakarta.persistence.*;
 

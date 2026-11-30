@@ -1,6 +1,6 @@
 package com.cassconnect.server.controller;
 
-import com.cassconnect.server.entity.FacilityTag;
+import com.cassconnect.server.entity.FacilityTag.FacilityTag;
 import com.cassconnect.server.repository.FacilityTagRepository;
 import org.springframework.web.bind.annotation.*;
 

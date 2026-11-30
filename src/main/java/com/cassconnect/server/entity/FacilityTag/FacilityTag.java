@@ -1,5 +1,7 @@
-package com.cassconnect.server.entity;
+package com.cassconnect.server.entity.FacilityTag;
 
+import com.cassconnect.server.entity.Facility;
+import com.cassconnect.server.entity.TagList;
 import jakarta.persistence.*;
 
 // a facility can only have each tag once - guaranteed by the composite primary key

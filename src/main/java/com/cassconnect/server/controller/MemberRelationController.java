@@ -1,6 +1,6 @@
 package com.cassconnect.server.controller;
 
-import com.cassconnect.server.entity.MemberRelation;
+import com.cassconnect.server.entity.MemberRelation.MemberRelation;
 import com.cassconnect.server.repository.MemberRelationRepository;
 import org.springframework.web.bind.annotation.*;
 

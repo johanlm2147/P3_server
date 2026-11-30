@@ -1,5 +1,4 @@
-package com.cassconnect.server.entity;
-
+package com.cassconnect.server.entity.FacilityTag;
 import java.io.Serializable;
 import java.util.Objects;
 

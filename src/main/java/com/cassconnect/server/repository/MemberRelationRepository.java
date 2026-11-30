@@ -1,7 +1,7 @@
 package com.cassconnect.server.repository;
 
-import com.cassconnect.server.entity.MemberRelation;
-import com.cassconnect.server.entity.MemberRelationId;
+import com.cassconnect.server.entity.MemberRelation.MemberRelation;
+import com.cassconnect.server.entity.MemberRelation.MemberRelationId;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

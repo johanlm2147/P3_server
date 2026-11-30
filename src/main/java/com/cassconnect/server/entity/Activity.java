@@ -1,7 +1,7 @@
 package com.cassconnect.server.entity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
-
+import java.time.LocalDateTime;
 
 
 @Entity
@@ -17,8 +17,8 @@ public class Activity {
     @JoinColumn(name = "information_id")
     private Information information;
     private Long groupId;
-    private LocalDate startDate;
-    private LocalDate endDate;
+    private LocalDateTime startDate;
+    private LocalDateTime endDate;
     private String location;
     private String coordinates;
 
@@ -30,21 +30,6 @@ public class Activity {
         this.activityId = activityId;
     }
 
-    public LocalDate getStartDate() {
-        return startDate;
-    }
-
-    public void setStartDate(LocalDate startDate) {
-        this.startDate = startDate;
-    }
-
-    public LocalDate getEndDate() {
-        return endDate;
-    }
-
-    public void setEndDate(LocalDate endDate) {
-        this.endDate = endDate;
-    }
 
     public String getLocation() {
         return location;
@@ -85,5 +70,21 @@ public class Activity {
 
     public void setInformation(Information information) {
         this.information = information;
+    }
+
+    public LocalDateTime getStartDate() {
+        return startDate;
+    }
+
+    public void setStartDate(LocalDateTime startDate) {
+        this.startDate = startDate;
+    }
+
+    public LocalDateTime getEndDate() {
+        return endDate;
+    }
+
+    public void setEndDate(LocalDateTime endDate) {
+        this.endDate = endDate;
     }
 }

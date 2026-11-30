@@ -13,7 +13,6 @@ public class Information {
     private Long informationId;
     private String name;
     private String description;
-    private LocalDate creationDate;
     private boolean isPublic;
 
 
@@ -41,14 +40,6 @@ public class Information {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public LocalDate getCreationDate() {
-        return creationDate;
-    }
-
-    public void setCreationDate(LocalDate creationDate) {
-        this.creationDate = creationDate;
     }
 
     public boolean isPublic() {

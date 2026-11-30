@@ -41,7 +41,6 @@ public class InformationController {
 
         information.setName(updatedInformation.getName());
         information.setDescription(updatedInformation.getDescription());
-        information.setCreationDate(updatedInformation.getCreationDate());
         information.setPublic(updatedInformation.isPublic());
 
         return repo.save(information);

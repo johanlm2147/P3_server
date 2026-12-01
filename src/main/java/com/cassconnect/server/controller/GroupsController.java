@@ -1,5 +1,6 @@
 package com.cassconnect.server.controller;
 
+import com.cassconnect.server.entity.Activity;
 import com.cassconnect.server.entity.Groups;
 import com.cassconnect.server.repository.GroupsRepository;
 import org.springframework.web.bind.annotation.*;
@@ -45,6 +46,11 @@ public class GroupsController {
         group.setVerification(updatedGroup.isVerification());
 
         return repo.save(group);
+    }
+
+    @GetMapping
+    public List<Groups> getAllGroups() {
+        return repo.findAll();
     }
 
 }

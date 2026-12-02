@@ -21,7 +21,7 @@ public class ActivitySpecification {
             LocalDate endDate,
             String location,
             Long groupId,
-            Long tagId) {
+            List<Long> tagIds) {
 
          return (root, query, cb) -> {
 
@@ -61,7 +61,7 @@ public class ActivitySpecification {
              }
 
              // Filter by tag
-             if (tagId != null) {
+             if (tagIds != null && !tagIds.isEmpty()) {
 
                  Subquery<Integer> subquery = query.subquery(Integer.class);
 
@@ -74,10 +74,7 @@ public class ActivitySpecification {
                                  tagRoot.get("information").get("informationId"),
                                  root.get("information").get("informationId")
                          ),
-                         cb.equal(
-                                 tagRoot.get("tag").get("tagId"),
-                                 tagId
-                         )
+                                 tagRoot.get("tag").get("tagId").in(tagIds)
                  );
 
                  predicates.add(cb.exists(subquery));

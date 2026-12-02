@@ -64,11 +64,11 @@ Gets activities based on selected filters
             @RequestParam(required = false) LocalDate endDate,
             @RequestParam(required = false) String location,
             @RequestParam(required = false) Long groupId,
-            @RequestParam(required = false) Long tagId
+            @RequestParam(required = false) List<Long> tagIds
     ) {
         Specification<Activity> spec =
                 ActivitySpecification.filterActivities(
-                        startDate, endDate, location, groupId, tagId
+                        startDate, endDate, location, groupId, tagIds
                 );
 
         return repo.findAll(spec);

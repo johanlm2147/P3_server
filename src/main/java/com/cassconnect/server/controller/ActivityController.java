@@ -5,6 +5,9 @@ import com.cassconnect.server.entity.Information;
 import com.cassconnect.server.repository.ActivityRepository;
 import com.cassconnect.server.repository.InformationRepository;
 import org.springframework.web.bind.annotation.*;
+import com.cassconnect.server.specification.ActivitySpecification;
+import org.springframework.data.jpa.domain.Specification;
+import java.time.LocalDate;
 
 import java.util.List;
 
@@ -23,18 +26,18 @@ public class ActivityController {
     }
 
     /*
-    Creates activities
+    Creates activities and connect the informationID
      */
     @PostMapping
     public Activity createActivity(@RequestBody Activity activity) {
-
+        // controls that front-end sends ID
         if (activity.getInformation() == null ||
                 activity.getInformation().getInformationId() == null) {
             throw new RuntimeException("Information ID is required");
 
         }
         Long informationId = activity.getInformation().getInformationId();
-
+        // controls that id is in the database
         Information information = informationRepo.findById(informationId)
                 .orElseThrow(() -> new RuntimeException("Information not found"));
 
@@ -51,6 +54,25 @@ public class ActivityController {
     public List<Activity> getAllActivities() {
         return repo.findAll();
     }
+
+    /*
+Gets activities based on selected filters
+*/
+    @GetMapping("/filter")
+    public List<Activity> filterActivities(
+            @RequestParam(required = false) LocalDate startDate,
+            @RequestParam(required = false) LocalDate endDate,
+            @RequestParam(required = false) String location,
+            @RequestParam(required = false) Long groupId
+    ) {
+        Specification<Activity> spec =
+                ActivitySpecification.filterActivities(
+                        startDate, endDate, location, groupId
+                );
+
+        return repo.findAll(spec);
+    }
+
 
     /*
     Gets activities with an ID

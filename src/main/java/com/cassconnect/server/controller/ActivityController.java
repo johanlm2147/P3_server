@@ -1,6 +1,7 @@
 package com.cassconnect.server.controller;
 
 import com.cassconnect.server.entity.Activity;
+import com.cassconnect.server.entity.Groups;
 import com.cassconnect.server.entity.Information;
 import com.cassconnect.server.repository.ActivityRepository;
 import com.cassconnect.server.repository.InformationRepository;
@@ -91,5 +92,8 @@ Gets activities based on selected filters
         repo.deleteById(id);
     }
 
-
+    @GetMapping("/groups/{groupId}")
+    public List<Activity> getGroupsByActivity(@PathVariable Long groupId) {
+        return repo.findByGroupId(groupId);
+    }
 }

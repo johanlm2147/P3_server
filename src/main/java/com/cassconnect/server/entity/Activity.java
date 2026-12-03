@@ -16,8 +16,8 @@ public class Activity {
     @JoinColumn(name = "information_id")
     private Information information;
     private Long groupId;
-    private LocalDateTime startDateTime;
-    private LocalDateTime endDateTime;
+    private LocalDateTime startDate;
+    private LocalDateTime endDate;
     private String location;
     private String coordinates;
 
@@ -69,19 +69,19 @@ public class Activity {
         this.information = information;
     }
 
-    public LocalDateTime getStartDateTime() {
-        return startDateTime;
+    public LocalDateTime getStartDate() {
+        return startDate;
     }
 
-    public void setStartDateTime(LocalDateTime startDateTime) {
-        this.startDateTime = startDateTime;
+    public void setStartDate(LocalDateTime startDate) {
+        this.startDate = startDate;
     }
 
-    public LocalDateTime getEndDateTime() {
-        return endDateTime;
+    public LocalDateTime getEndDate() {
+        return endDate;
     }
 
-    public void setEndDateTime(LocalDateTime endDateTime) {
-        this.endDateTime = endDateTime;
+    public void setEndDate(LocalDateTime endDate) {
+        this.endDate = endDate;
     }
 }

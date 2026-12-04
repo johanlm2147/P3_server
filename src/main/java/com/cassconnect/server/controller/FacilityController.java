@@ -3,6 +3,7 @@ package com.cassconnect.server.controller;
 import com.cassconnect.server.entity.Facility;
 import com.cassconnect.server.repository.FacilityRepository;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/facility")
@@ -19,6 +20,11 @@ public class FacilityController {
     @PostMapping
     public Facility createFacility(@RequestBody Facility facility) {
         return repo.save(facility);
+    }
+
+    @GetMapping
+    public List<Facility> getAllFacilities() {
+        return repo.findAll();
     }
 
     // Retrieves facility by ID

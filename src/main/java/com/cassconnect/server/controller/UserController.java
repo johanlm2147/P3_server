@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.Map;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
@@ -45,6 +46,16 @@ UserController {
         user.setAdminRights(false);
         user.setAdminNote(null);
         return ResponseEntity.ok(repo.save(user));
+    }
+
+    public record UserSummary(Long userId, String username, String email) {}
+
+    @GetMapping
+    public List<UserSummary> getAllUsers() {
+        return repo.findAll().stream()
+                .map(u-> new UserSummary(u.getUserId(), u.getName(), u.getEmail()))
+                .toList();
+        
     }
 
 }

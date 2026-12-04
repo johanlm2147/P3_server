@@ -1,6 +1,8 @@
 package com.cassconnect.server.entity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 
 
 @Entity
@@ -20,6 +22,19 @@ public class Activity {
     private LocalDateTime endDate;
     private String location;
     private String coordinates;
+
+
+    @Transient
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private List<Long> invitedUserIds;
+
+    public List<Long> getInvitedUserIds() {
+        return invitedUserIds;
+    }
+
+    public void setInvitedUserIds(List<Long> invitedUserIds) {
+        this.invitedUserIds = invitedUserIds;
+    }
 
     public Long getActivityId() {
         return activityId;
@@ -84,4 +99,6 @@ public class Activity {
     public void setEndDate(LocalDateTime endDate) {
         this.endDate = endDate;
     }
+
+
 }

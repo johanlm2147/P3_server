@@ -9,6 +9,12 @@ import org.springframework.web.bind.annotation.*;
 import com.cassconnect.server.specification.ActivitySpecification;
 import org.springframework.data.jpa.domain.Specification;
 import java.time.LocalDate;
+import com.cassconnect.server.entity.User;
+import com.cassconnect.server.entity.Participants.Participants;
+import com.cassconnect.server.repository.ParticipantsRepository;
+import com.cassconnect.server.repository.UserRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -19,18 +25,27 @@ public class ActivityController {
 
     private final ActivityRepository repo;
     private final InformationRepository informationRepo;
+    private final UserRepository userRepo;
+    private final ParticipantsRepository participantsRepo;
 
-
-    public ActivityController(ActivityRepository repo, InformationRepository informationRepo) {
+    public ActivityController(ActivityRepository repo,
+                              InformationRepository informationRepo,
+                              UserRepository userRepo,
+                              ParticipantsRepository participantsRepo) {
         this.repo = repo;
         this.informationRepo = informationRepo;
+        this.userRepo = userRepo;
+        this.participantsRepo = participantsRepo;
     }
 
+
     /*
-    Creates activities and connect the informationID
+    Creates activities and connect the informationID,
+    then adds the logged-in user as organiser
      */
     @PostMapping
-    public Activity createActivity(@RequestBody Activity activity) {
+    @Transactional
+    public Activity createActivity(@RequestBody Activity activity, Authentication authentication) {
         // controls that front-end sends ID
         if (activity.getInformation() == null ||
                 activity.getInformation().getInformationId() == null) {
@@ -44,9 +59,42 @@ public class ActivityController {
 
         activity.setInformation(information);
 
+        // finds the logged-in user from the session
+        User creator = userRepo.findByEmail(authentication.getName())
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        return repo.save(activity);
+        List<Long> invitedUserIds = activity.getInvitedUserIds();
+
+        Activity saved = repo.save(activity);
+
+        // adds the creator as organiser
+        Participants participant = new Participants();
+        participant.setUser(creator);
+        participant.setActivity(saved);
+        participant.setRole("organiser");
+        participant.setStatus("accepted");
+        participantsRepo.save(participant);
+
+        // adds every invited user as an invited member
+        if (invitedUserIds != null) {
+            for (Long userId : invitedUserIds) {
+                if (userId.equals(creator.getUserId())) continue; // creator is already organiser
+                User invitedUser = userRepo.findById(userId)
+                        .orElseThrow(() -> new RuntimeException("Invited user not found"));
+
+                Participants invited = new Participants();
+                invited.setUser(invitedUser);
+                invited.setActivity(saved);
+                invited.setRole("Member");
+                invited.setStatus("invited");
+                participantsRepo.save(invited);
+            }
+        }
+
+        return saved;
     }
+
+
 
     /*
     Shows all activities

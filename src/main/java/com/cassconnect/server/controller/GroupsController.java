@@ -53,4 +53,9 @@ public class GroupsController {
         return repo.findAll();
     }
 
+    @GetMapping("/user/{userId}")
+    public List<Groups> getGroupsByUser(@PathVariable Long userId) {
+        return repo.findGroupsByUserId(userId);
+    }
+
 }

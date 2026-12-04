@@ -50,7 +50,6 @@ public class ParticipantsController {
         participant.setRole(role);
 
         return repo.save(participant);
-
     }
 
 

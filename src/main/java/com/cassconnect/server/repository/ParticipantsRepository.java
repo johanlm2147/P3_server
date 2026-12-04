@@ -15,4 +15,11 @@ public interface ParticipantsRepository extends JpaRepository<Participants, Part
     List<Participants> findByUser_UserId(Long userId);
 
     void deleteByUser_UserIdAndActivity_ActivityId(Long userId, Long activityId);
+
+    List<Participants> findByUser_UserIdAndStatus(
+            Long userId,
+            String status
+    );
+
+
 }

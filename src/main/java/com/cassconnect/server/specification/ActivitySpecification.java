@@ -20,7 +20,7 @@ public class ActivitySpecification {
             LocalDate startDate,
             LocalDate endDate,
             String location,
-            Long groupId,
+            List<Long> groupIds,
             List<Long> tagIds) {
 
          return (root, query, cb) -> {
@@ -45,18 +45,20 @@ public class ActivitySpecification {
                  );
              }
 
-             if (location != null && !location.isBlank()) {
+             // Filter by location
+             if ("at Cassiopeia".equalsIgnoreCase(location)) {
                  predicates.add(
-                         cb.like(
+                         cb.equal(
                                  cb.lower(root.get("location")),
-                                 "%" + location.toLowerCase() + "%"
+                                 "selma lagerløfs vej 300, 9220 aalborg"
                          )
                  );
              }
 
-             if (groupId != null) {
+             // Filter by multiple groups
+             if (groupIds != null && !groupIds.isEmpty()) {
                  predicates.add(
-                         cb.equal(root.get("groupId"), groupId)
+                         root.get("groupId").in(groupIds)
                  );
              }
 

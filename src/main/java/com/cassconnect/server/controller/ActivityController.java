@@ -1,7 +1,6 @@
 package com.cassconnect.server.controller;
 
 import com.cassconnect.server.entity.Activity;
-import com.cassconnect.server.entity.Groups;
 import com.cassconnect.server.entity.Information;
 import com.cassconnect.server.repository.ActivityRepository;
 import com.cassconnect.server.repository.InformationRepository;
@@ -112,12 +111,12 @@ Gets activities based on selected filters
             @RequestParam(required = false) LocalDate startDate,
             @RequestParam(required = false) LocalDate endDate,
             @RequestParam(required = false) String location,
-            @RequestParam(required = false) Long groupId,
+            @RequestParam(required = false) List<Long> groupIds,
             @RequestParam(required = false) List<Long> tagIds
     ) {
         Specification<Activity> spec =
                 ActivitySpecification.filterActivities(
-                        startDate, endDate, location, groupId, tagIds
+                        startDate, endDate, location, groupIds, tagIds
                 );
 
         return repo.findAll(spec);

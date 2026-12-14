@@ -7,6 +7,9 @@ import com.cassconnect.server.repository.UserRepository;
 import com.cassconnect.server.repository.ActivityRepository;
 import com.cassconnect.server.entity.User;
 import com.cassconnect.server.entity.Activity;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -28,7 +31,7 @@ public class ParticipantsController {
         this.activityRepo = activityRepo;
     }
 
-//    POST  Tilføjer en bruger til en aktivitet
+    //    POST  Tilføjer en bruger til en aktivitet
     @PostMapping
     public Participants create(
             @RequestParam Long userId,
@@ -80,7 +83,58 @@ public class ParticipantsController {
         repo.deleteByUser_UserIdAndActivity_ActivityId(userId, activityId);
     }
 
+    // What the notification tray needs for each invitation
+    public record Invitation(Activity activity, String role) {}
 
+    // Finds the logged-in user from the session
+    private User currentUser(Authentication authentication) {
+        return userRepo.findByEmail(authentication.getName())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
 
+    // Finds the logged-in user's pending invitation to an activity
+    private Participants findInvitation(User user, Long activityId) {
+        return repo.findByUser_UserId(user.getUserId()).stream()
+                .filter(p -> p.getActivity().getActivityId().equals(activityId)
+                        && "invited".equals(p.getStatus()))
+                .findFirst()
+                .orElse(null);
+    }
 
+    // GET /api/participants/invitations
+    // Gets all pending invitations for the logged-in user
+    @GetMapping("/invitations")
+    public List<Invitation> getInvitations(Authentication authentication) {
+        User user = currentUser(authentication);
+        return repo.findByUser_UserId(user.getUserId()).stream()
+                .filter(p -> "invited".equals(p.getStatus()))
+                .map(p -> new Invitation(p.getActivity(), p.getRole()))
+                .toList();
+    }
+
+    // PUT /api/participants/5/accept
+    // Accepts an invitation: status invited to accepted
+    @PutMapping("/{activityId}/accept")
+    @Transactional
+    public ResponseEntity<Void> accept(@PathVariable Long activityId, Authentication authentication) {
+        Participants invitation = findInvitation(currentUser(authentication), activityId);
+        if (invitation == null) return ResponseEntity.notFound().build();
+
+        invitation.setStatus("accepted");
+        repo.save(invitation);
+        return ResponseEntity.noContent().build();
+    }
+
+    // DELETE /api/participants/5/decline
+    // Declines an invitation: removes the user from the activity's participants
+    @DeleteMapping("/{activityId}/decline")
+    @Transactional
+    public ResponseEntity<Void> decline(@PathVariable Long activityId, Authentication authentication) {
+        Participants invitation = findInvitation(currentUser(authentication), activityId);
+        if (invitation == null) return ResponseEntity.notFound().build();
+
+        repo.delete(invitation);
+        return ResponseEntity.noContent().build();
+    }
 }
+

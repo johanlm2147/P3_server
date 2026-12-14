@@ -76,7 +76,8 @@ public class AuthController {
                 .<ResponseEntity<?>>map(user -> ResponseEntity.ok(Map.of(
                         "authenticated", true,
                         "email", user.getEmail(),
-                        "name", user.getName()
+                        "name", user.getName(),
+                        "Id", user.getUserId()
                 )))
         // ellers nægter den adgang
                 .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());

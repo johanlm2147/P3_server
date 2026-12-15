@@ -125,6 +125,93 @@ public class ParticipantsController {
         return ResponseEntity.noContent().build();
     }
 
+    //   Post Going
+    @PostMapping("/{activityId}/going")
+    @Transactional
+    public ResponseEntity<Void> going(
+            @PathVariable Long activityId,
+            Authentication authentication) {
+
+        //Kontrollerer at brugeren findes
+        User user = currentUser(authentication);
+
+        //Kontrollerer at aktiviteten findes
+        Activity activity = activityRepo.findById(activityId)
+                .orElseThrow(() -> new RuntimeException("Activity not found"));
+
+        Participants existing = repo.findByUser_UserId(user.getUserId()).stream()
+                .filter(p -> p.getActivity().getActivityId().equals(activityId))
+                .findFirst()
+                .orElse(null);
+
+        if (existing != null) {
+
+            // Organisers and co-organisers should keep their roles
+            if ("organiser".equalsIgnoreCase(existing.getRole())
+                    || "co-organiser".equalsIgnoreCase(existing.getRole())) {
+                return ResponseEntity.noContent().build();
+            }
+
+            // Accept an existing invitation
+            if ("invited".equalsIgnoreCase(existing.getStatus())) {
+                existing.setStatus("accepted");
+                repo.save(existing);
+            }
+
+            return ResponseEntity.noContent().build();
+        }
+
+        //Opretter relationen
+        Participants participant = new Participants();
+        participant.setUser(user);
+        participant.setActivity(activity);
+        participant.setRole("Member");
+        participant.setStatus("accepted");
+
+        repo.save(participant);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    // GET /api/participants/5/going
+    // Checks whether the logged-in user is going to an activity
+    @GetMapping("/{activityId}/going")
+    public boolean isGoing(
+            @PathVariable Long activityId,
+            Authentication authentication) {
+
+        User user = currentUser(authentication);
+
+        return repo.findByUser_UserId(user.getUserId()).stream()
+                .anyMatch(p ->
+                        p.getActivity().getActivityId().equals(activityId)
+                                && "Member".equalsIgnoreCase(p.getRole())
+                                && "accepted".equalsIgnoreCase(p.getStatus())
+                );
+    }
+
+    //   Post Delete Going
+    @DeleteMapping("/{activityId}/going")
+    @Transactional
+    public ResponseEntity<Void> cancelGoing(
+            @PathVariable Long activityId,
+            Authentication authentication) {
+
+        //Kontrollerer at brugeren findes
+        User user = currentUser(authentication);
+
+        Participants existing = repo.findByUser_UserId(user.getUserId()).stream()
+                .filter(p -> p.getActivity().getActivityId().equals(activityId))
+                .findFirst()
+                .orElse(null);
+        //only remove the relation if the user is a Member
+        if (existing != null && "Member".equalsIgnoreCase(existing.getRole())) {
+            repo.delete(existing);
+        }
+
+        return ResponseEntity.noContent().build();
+    }
+
     // DELETE /api/participants/5/decline
     // Declines an invitation: removes the user from the activity's participants
     @DeleteMapping("/{activityId}/decline")

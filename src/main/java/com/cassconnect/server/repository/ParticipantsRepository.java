@@ -21,5 +21,7 @@ public interface ParticipantsRepository extends JpaRepository<Participants, Part
             String status
     );
 
+    void deleteByActivity_ActivityId(Long activityId);
+
 
 }

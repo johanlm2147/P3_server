@@ -15,4 +15,5 @@ public interface InformationTagRepository extends JpaRepository<InformationTag, 
     //finds one information tag by information and tag
     Optional<InformationTag> findByInformationInformationIdAndTagTagId(Long informationId, Long tagId);
 
+    void deleteByInformationInformationId(Long informationId);
 }

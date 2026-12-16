@@ -27,7 +27,7 @@ public class SecurityConfig {
     AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
-    @Bean
+    @Bean 
     SecurityFilterChain filterChain(HttpSecurity http,
                                     SecurityContextRepository securityContextRepository) throws Exception {
         http

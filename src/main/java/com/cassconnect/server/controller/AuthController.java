@@ -22,6 +22,7 @@ import java.util.Map;
 @RequestMapping("/api/auth")          // ← VIGTIGT: hele adressen, inklusiv /api
 public class AuthController {
 
+
     //Tjekker email og kodeord
     private final AuthenticationManager authenticationManager;
     //Gemmer den bruger i session og sender en cookie til sessionen

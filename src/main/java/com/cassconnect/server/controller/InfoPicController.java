@@ -45,8 +45,12 @@ public class InfoPicController {
     //muligvis ændres afhænigt af hvordan vi gør med billeder
     @GetMapping("/{informationId}")
     public ResponseEntity<byte[]> getInfoPic(@PathVariable Long informationId) throws IOException {
-        InfoPic infoPic = repo.findById(informationId)
-                .orElseThrow(() -> new RuntimeException("Picture not found"));
+        InfoPic infoPic = repo.findById(informationId).orElse(null);
+
+        // no picture uploaded: answer "nothing here" instead of crashing
+        if (infoPic == null || infoPic.getInfoPic() == null || infoPic.getInfoPic().length == 0) {
+            return ResponseEntity.noContent().build();
+        }
 
         byte[] bytes = infoPic.getInfoPic();
 
@@ -59,12 +63,18 @@ public class InfoPicController {
         return ResponseEntity.ok().contentType(mediaType).body(bytes);
     }
 
-    // Replaces the picture for an information entry
+    // Replaces the picture for an information entry (creates it if there was none)
     @PutMapping("/{informationId}")
     public ResponseEntity<Void> updateInfoPic(@PathVariable Long informationId,
                                               @RequestParam("file") MultipartFile file) throws IOException {
-        InfoPic infoPic = repo.findById(informationId)
-                .orElseThrow(() -> new RuntimeException("Picture not found"));
+        InfoPic infoPic = repo.findById(informationId).orElse(null);
+
+        if (infoPic == null) {
+            Information information = informationRepo.findById(informationId)
+                    .orElseThrow(() -> new RuntimeException("Information not found"));
+            infoPic = new InfoPic();
+            infoPic.setInformation(information);
+        }
 
         infoPic.setInfoPic(file.getBytes());
         repo.save(infoPic);

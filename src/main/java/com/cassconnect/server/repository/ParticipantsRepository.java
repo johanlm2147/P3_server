@@ -20,6 +20,8 @@ public interface ParticipantsRepository extends JpaRepository<Participants, Part
             Long userId,
             String status
     );
+    // fjerner alle relationer til en aktivitet
+    void deleteAllByActivity_ActivityId(Long activityId);
 
     void deleteByActivity_ActivityId(Long activityId);
 

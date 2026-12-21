@@ -18,4 +18,5 @@ public interface MemberRelationRepository extends JpaRepository<MemberRelation, 
     //finds one membership by user and group
     Optional<MemberRelation> findByUserUserIdAndGroupGroupId(Long userId, Long groupId);
 
+    void deleteAllByGroup_GroupId(Long GroupId);
 }

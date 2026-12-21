@@ -4,16 +4,21 @@ import com.cassconnect.server.entity.Activity;
 import com.cassconnect.server.entity.Information;
 import com.cassconnect.server.repository.ActivityRepository;
 import com.cassconnect.server.repository.InformationRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import com.cassconnect.server.specification.ActivitySpecification;
 import org.springframework.data.jpa.domain.Specification;
 import java.time.LocalDate;
 import com.cassconnect.server.entity.User;
 import com.cassconnect.server.entity.Participants.Participants;
+import com.cassconnect.server.repository.InfoPicRepository;
+import com.cassconnect.server.repository.InformationTagRepository;
+import com.cassconnect.server.repository.FacilityRepository;
 import com.cassconnect.server.repository.ParticipantsRepository;
 import com.cassconnect.server.repository.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -26,15 +31,22 @@ public class ActivityController {
     private final InformationRepository informationRepo;
     private final UserRepository userRepo;
     private final ParticipantsRepository participantsRepo;
+    private final InfoPicRepository infoPicRepository;
+    private final InformationTagRepository informationTagRepository;
+    private final FacilityRepository facilityRepository;
+
 
     public ActivityController(ActivityRepository repo,
                               InformationRepository informationRepo,
                               UserRepository userRepo,
-                              ParticipantsRepository participantsRepo) {
+                              ParticipantsRepository participantsRepo, InfoPicRepository infoPicRepository, InformationTagRepository informationTagRepository, FacilityRepository facilityRepository) {
         this.repo = repo;
         this.informationRepo = informationRepo;
         this.userRepo = userRepo;
         this.participantsRepo = participantsRepo;
+        this.infoPicRepository = infoPicRepository;
+        this.informationTagRepository = informationTagRepository;
+        this.facilityRepository = facilityRepository;
     }
 
 
@@ -134,10 +146,24 @@ Gets activities based on selected filters
     /*
     Deletes activities with an ID
     */
-    @DeleteMapping ("/{id}")
+
+    @DeleteMapping("/{id}")
+    @Transactional
     public void deleteActivity(@PathVariable Long id) {
-        repo.deleteById(id);
+        Activity activity = repo.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        Long informationId = activity.getInformation().getInformationId();
+        Long FacilityId = activity.getFacilityId();
+        if(FacilityId != null){
+        facilityRepository.deleteById(FacilityId);}
+        participantsRepo.deleteAllByActivity_ActivityId(id);
+        informationTagRepository.deleteByInformationInformationId(informationId);
+        infoPicRepository.deleteById(informationId); // hvis informationId er InfoPic-tabellens id
+        repo.delete(activity);
+        informationRepo.deleteById(informationId);
     }
+
 
     @GetMapping("/groups/{groupId}")
     public List<Activity> getGroupsByActivity(@PathVariable Long groupId) {

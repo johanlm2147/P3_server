@@ -3,6 +3,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
+import com.cassconnect.server.entity.Groups;
 
 
 @Entity

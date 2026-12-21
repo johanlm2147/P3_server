@@ -83,12 +83,13 @@ public class GroupsController {
     @DeleteMapping("/{id}")
     @Transactional
     public void deletegroup(@PathVariable Long id) {
-        if (activityRepository.existsById(id)) {
+        if (activityRepository.existsByGroupId(id)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Group can not be deleted when it has an activity"
             );
         }
+
         Groups groups = repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 

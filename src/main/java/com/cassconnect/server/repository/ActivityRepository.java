@@ -11,4 +11,5 @@ public interface ActivityRepository extends JpaRepository<Activity, Long>, JpaSp
 
     List<Activity> findByGroupId(Long groupId);
     List<Activity> findByEndDateBefore(LocalDateTime time);
+    boolean existsByGroupId(Long groupId);
 }
